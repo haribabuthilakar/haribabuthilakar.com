@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, category, heroImage, source } = post.data;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+const categorySlug = category.toLowerCase().replace(/\s+/g, '-');
+---
+
+<article class="post-card">
+  {heroImage && (
+    <a href={`/${post.slug}/`}>
+      <img src={heroImage} alt={title} class="card-thumb" loading="lazy" />
+    </a>
+  )}
+  <div class="card-body">
+    <div class="card-meta">
+      <a href={`/category/${categorySlug}/`} class="category-badge">{category}</a>
+      <span>{formattedDate}</span>
+      {source !== 'original' && source !== 'wordpress' && (
+        <span class="source-pill">{source}</span>
+      )}
+    </div>
+    <h2 class="card-title">
+      <a href={`/${post.slug}/`}>{title}</a>
+    </h2>
+    {description && <p class="card-excerpt">{description}</p>}
+    <a href={`/${post.slug}/`} class="read-more">Read Post &raquo;</a>
+  </div>
+</article>

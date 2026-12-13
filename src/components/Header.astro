@@ -1,0 +1,28 @@
+---
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <div>
+      <a href="/" class="site-title">Haribabu Thilakar</a>
+      <p class="site-tagline">Thoughts you didn’t know you needed</p>
+    </div>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/category/life/">Life</a>
+      <a href="/category/tech/">Tech</a>
+      <a href="/category/parenting/">Parenting</a>
+      <a href="/category/quora/">Quora</a>
+      <a href="/about/">About</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>

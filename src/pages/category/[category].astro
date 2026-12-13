@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import SubscribeBox from '../../components/SubscribeBox.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const categories = [...new Set(posts.map((p) => p.data.category))];
+
+  return categories.map((category) => ({
+    params: { category: category.toLowerCase().replace(/\s+/g, '-') },
+    props: {
+      categoryName: category,
+      posts: posts
+        .filter((p) => p.data.category === category)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { categoryName, posts } = Astro.props;
+---
+
+<BaseLayout title={`${categoryName} — Haribabu Thilakar`}>
+  <h1 style="margin-bottom: 1.5rem; font-size: 1.6rem;">Category: {categoryName}</h1>
+  <section class="post-grid">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+  <SubscribeBox />
+</BaseLayout>

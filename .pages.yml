@@ -1,0 +1,50 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Blog Posts
+    path: src/content/posts
+    type: collection
+    view:
+      fields: [title, pubDate, category, source, draft]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Post Title
+        type: string
+        required: true
+      - name: pubDate
+        label: Publish Date
+        type: date
+        required: true
+      - name: description
+        label: Excerpt / Summary
+        type: text
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Life, Tech, Parenting, Quora]
+        default: Life
+      - name: heroImage
+        label: Featured Image
+        type: image
+      - name: source
+        label: Origin Source
+        type: select
+        options:
+          values: [original, wordpress, blogger, quora]
+        default: original
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Post Content
+        type: rich-text
